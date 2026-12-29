@@ -17,7 +17,7 @@
 * Boston, MA 02110-1301 USA
 */
 
-[DBus (name = "com.oculusdesktop.software")]
+[DBus (name = "org.orbylis.software")]
 public interface AppCenterDBus : Object {
     public abstract async void install (string component_id) throws GLib.Error;
     public abstract async void update (string component_id) throws GLib.Error;
@@ -27,8 +27,8 @@ public interface AppCenterDBus : Object {
 }
 
 public class Slingshot.Backend.AppCenter : Object {
-    private const string DBUS_NAME = "com.oculusdesktop.software";
-    private const string DBUS_PATH = "/com/oculusdesktop/software";
+    private const string DBUS_NAME = "org.orbylis.software";
+    private const string DBUS_PATH = "/org/orbylis/software";
     private const uint RECONNECT_TIMEOUT = 5000U;
 
     private static AppCenter? instance;

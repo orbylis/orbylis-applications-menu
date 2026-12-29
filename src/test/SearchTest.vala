@@ -89,8 +89,8 @@ namespace SearchTest {
         assert_cmpstr (bookmark.icon_name, CompareOperator.EQ, "folder");
         Fixtures.forget_calls ();
         bookmark.execute (null);
-        Fixtures.spin_until (() => Fixtures.ran ("com.oculusdesktop.files:file://%s/home/projects".printf (Fixtures.root))
-            || Fixtures.ran ("com.oculusdesktop.files:%s/home/projects".printf (Fixtures.root)));
+        Fixtures.spin_until (() => Fixtures.ran ("org.orbylis.files:file://%s/home/projects".printf (Fixtures.root))
+            || Fixtures.ran ("org.orbylis.files:%s/home/projects".printf (Fixtures.root)));
 
         // Hidden folders are not offered
         assert_null (titled (search ("vault"), "Open Vault in Fake Files"));
@@ -142,7 +142,7 @@ namespace SearchTest {
                 "('Displays → Night Light', 'night-light-symbolic', 'display/night', ['Displays', 'Night Light'])],)"
             );
             connection.call.begin (
-                null, "/io/elementary/applicationsmenu", "io.elementary.ApplicationsMenu.Switchboard", "SetPlugs",
+                null, "/io/elementary/applicationsmenu", "org.orbylis.ApplicationsMenu.Switchboard", "SetPlugs",
                 plugs, null, DBusCallFlags.NONE, -1, null, (o, r) => {
                     try {
                         connection.call.end (r);
@@ -293,7 +293,7 @@ public class Synapse.WorkerLinkStandIn : Object {
     private DBusServer server;
     private Pages pages;
 
-    [DBus (name = "io.elementary.ApplicationsMenu.Switchboard")]
+    [DBus (name = "org.orbylis.ApplicationsMenu.Switchboard")]
     public class Pages : Object {
         internal unowned WorkerLinkStandIn owner;
         public void set_plugs (Synapse.PlugInfo[] plugs) throws Error {

@@ -25,7 +25,7 @@
     <value nick='custom' value='1'/>
   </enum>
 
-  <schema path="/io/elementary/desktop/wingpanel/applications-menu/" id="io.elementary.desktop.wingpanel.applications-menu">
+  <schema path="/org/orbylis/desktop/wingpanel/applications-menu/" id="org.orbylis.desktop.wingpanel.applications-menu">
     <key name="use-category" type="b">
       <default>false</default>
       <summary>DEPRECATED: Show the category view by default</summary>

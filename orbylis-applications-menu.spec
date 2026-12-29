@@ -1,10 +1,10 @@
 
-Name:           oculus-applications-menu
+Name:           orbylis-applications-menu
 Version:        27.0
 Release:        %autorelease -b 19
 Summary:        Applications menu of the panel
 License:        GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-applications-menu
+URL:            https://github.com/orbylis/orbylis-applications-menu
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -32,11 +32,11 @@ BuildRequires:  pkgconfig(tinysparql-3.0)
 BuildRequires:  pkgconfig(gtk4-wayland)
 BuildRequires:  pkgconfig(wayland-client)
 BuildRequires:  pkgconfig(wayland-scanner)
-Requires:       oculus-gala >= 27.0-21
+Requires:       orbylis-gala >= 27.0-21
 Recommends:     localsearch
 Requires:       bc
 # Apps are ranked by use, from the activity log
-Requires:       oculus-activity
+Requires:       orbylis-activity
 
 BuildRequires:  dbus-daemon
 BuildRequires:  xorg-x11-server-Xvfb
@@ -46,7 +46,7 @@ The menu in the panel that finds and opens apps.
 
 It originated at elementary OS
 (https://github.com/elementary/applications-menu) and is now maintained by
-Oculus Desktop.
+Orbylis Desktop.
 
 %prep
 %autosetup
@@ -69,10 +69,10 @@ meson test -C %{_vpath_builddir} --list | grep -vE '(Calculator|Launcher)' | sed
 
 %files -f slingshot.lang
 %license COPYING
-%{_libdir}/com.oculusdesktop.wingpanel.applications-menu/
+%{_libdir}/org.orbylis.wingpanel.applications-menu/
 %{_libdir}/wingpanel-9/
-%{_datadir}/glib-2.0/schemas/io.elementary.desktop.wingpanel.applications-menu.gschema.xml
-%{_metainfodir}/com.oculusdesktop.wingpanel.applications-menu.metainfo.xml
+%{_datadir}/glib-2.0/schemas/org.orbylis.desktop.wingpanel.applications-menu.gschema.xml
+%{_metainfodir}/org.orbylis.wingpanel.applications-menu.metainfo.xml
 
 %changelog
 %autochangelog

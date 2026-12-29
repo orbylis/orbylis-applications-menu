@@ -509,9 +509,9 @@ namespace Synapse {
         }
 
         /**
-         * Oculus Desktop downstream (oculus/launcher-extras): not for elementary upstream.
+         * Orbylis Desktop downstream (orbylis/launcher-extras): not for elementary upstream.
          * Removal condition: elementary ships its own image-update action in Slingshot.
-         * Runs `pkexec /usr/bin/bootc upgrade`; polkit rule 50-oculus-bootc.rules allows exactly that
+         * Runs `pkexec /usr/bin/bootc upgrade`; polkit rule 50-orbylis-bootc.rules allows exactly that
          * command for active admin sessions.
          */
         private class BootcUpgradeAction : SystemAction {

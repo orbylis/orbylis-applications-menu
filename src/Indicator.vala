@@ -17,8 +17,8 @@
  */
 
 public class Slingshot.Indicator : Wingpanel.Indicator {
-    private const string KEYBINDING_SCHEMA = "io.elementary.desktop.wm.keybindings";
-    private const string GALA_BEHAVIOR_SCHEMA = "io.elementary.desktop.wm.behavior";
+    private const string KEYBINDING_SCHEMA = "org.orbylis.desktop.wm.keybindings";
+    private const string GALA_BEHAVIOR_SCHEMA = "org.orbylis.desktop.wm.behavior";
 
     private DBusService? dbus_service = null;
     private Granite.Box? display_box = null;
@@ -34,7 +34,7 @@ public class Slingshot.Indicator : Wingpanel.Indicator {
     }
 
     static construct {
-        settings = new GLib.Settings ("io.elementary.desktop.wingpanel.applications-menu");
+        settings = new GLib.Settings ("org.orbylis.desktop.wingpanel.applications-menu");
 
         if (SettingsSchemaSource.get_default ().lookup (KEYBINDING_SCHEMA, true) != null) {
             keybinding_settings = new GLib.Settings (KEYBINDING_SCHEMA);
@@ -50,7 +50,7 @@ public class Slingshot.Indicator : Wingpanel.Indicator {
         Intl.bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 
         weak Gtk.IconTheme default_theme = Gtk.IconTheme.get_for_display (Gdk.Display.get_default ());
-        default_theme.add_resource_path ("/io/elementary/desktop/wingpanel/applications-menu/icons");
+        default_theme.add_resource_path ("/org/orbylis/desktop/wingpanel/applications-menu/icons");
 
         // The Home Screen exists from the start, not only once the panel button is used
         Idle.add (() => {

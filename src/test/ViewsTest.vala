@@ -2,7 +2,7 @@
 // The panel popover and the Home Screen under the keyboard, the pointer and the apps' badges.
 
 namespace ViewsTest {
-    const string SCHEMA = "io.elementary.desktop.wingpanel.applications-menu";
+    const string SCHEMA = "org.orbylis.desktop.wingpanel.applications-menu";
 
     class Host : Gtk.Window {
         public Host (Gtk.Widget view) {
@@ -205,8 +205,8 @@ namespace ViewsTest {
         var listener = Fixtures.connect_to (Fixtures.session_address);
         var heard = new Gee.ArrayList<bool> ();
         var subscription = listener.signal_subscribe (
-            null, "io.elementary.desktop.AppLauncherService", "VisibilityChanged",
-            "/io/elementary/desktop/AppLauncherService", null, DBusSignalFlags.NONE,
+            null, "org.orbylis.desktop.AppLauncherService", "VisibilityChanged",
+            "/org/orbylis/desktop/AppLauncherService", null, DBusSignalFlags.NONE,
             (connection, sender, path, iface, name, parameters) => {
                 heard.add (parameters.get_child_value (0).get_boolean ());
             }
@@ -227,8 +227,8 @@ namespace ViewsTest {
 
     void test_indicator () {
         var settings = new Settings (SCHEMA);
-        new Settings ("io.elementary.desktop.wm.keybindings").set_strv ("panel-main-menu", { "<Super>space" });
-        var behavior = new Settings ("io.elementary.desktop.wm.behavior");
+        new Settings ("org.orbylis.desktop.wm.keybindings").set_strv ("panel-main-menu", { "<Super>space" });
+        var behavior = new Settings ("org.orbylis.desktop.wm.behavior");
 
         var indicator = new Slingshot.Indicator ();
         assert_cmpstr (indicator.code_name, CompareOperator.EQ, Wingpanel.Indicator.APP_LAUNCHER);

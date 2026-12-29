@@ -45,7 +45,7 @@ namespace Synapse {
                         .replace ("exp(", "e(") // Must do before replacing "x"
                         .replace ("x", "*")
                         .replace ("ln(", "l(")
-                        .replace ("atan(", "a(") // Oculus: arctangent, tangent and base-10 log (oculus/launcher-extras)
+                        .replace ("atan(", "a(") // Orbylis: arctangent, tangent and base-10 log (orbylis/launcher-extras)
                         .replace ("tan(", "t(")
                         .replace ("log(", "g(")
                         .replace ("sin(", "s(")

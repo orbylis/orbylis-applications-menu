@@ -1,11 +1,11 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
-/** The oculus-desktop-shell-v1 global of the compositor. */
+/** The orbylis-desktop-shell-v1 global of the compositor. */
 public class Slingshot.Home.DesktopShell : Object {
-    private static OculusDesktop.Shell? shell = null;
+    private static OrbylisDesktop.Shell? shell = null;
     private static DesktopShell? instance = null;
     private static bool looked_up = false;
 
@@ -37,8 +37,8 @@ public class Slingshot.Home.DesktopShell : Object {
     }
 
     private static void handle_global (void* data, Wl.Registry registry, uint32 name, string @interface, uint32 version) {
-        if (@interface == "oculus_desktop_shell_v1") {
-            shell = registry.bind<OculusDesktop.Shell> (name, ref OculusDesktop.Shell.iface, uint32.min (version, 2));
+        if (@interface == "orbylis_desktop_shell_v1") {
+            shell = registry.bind<OrbylisDesktop.Shell> (name, ref OrbylisDesktop.Shell.iface, uint32.min (version, 2));
         }
     }
 

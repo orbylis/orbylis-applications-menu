@@ -72,7 +72,7 @@ namespace Synapse {
                     }
 
                     if (appinfo == null) {
-                        appinfo = new DesktopAppInfo ("com.oculusdesktop.files.desktop");
+                        appinfo = new DesktopAppInfo ("org.orbylis.files.desktop");
                     }
                 }
 

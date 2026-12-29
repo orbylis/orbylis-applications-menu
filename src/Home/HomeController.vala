@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /** Opens and closes the Home Screen windows as the settings and monitors say. */
@@ -107,7 +107,7 @@ public class Slingshot.Home.HomeController : Object {
         style_loaded = true;
 
         var provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/io/elementary/desktop/wingpanel/applications-menu/Home.css");
+        provider.load_from_resource ("/org/orbylis/desktop/wingpanel/applications-menu/Home.css");
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         );

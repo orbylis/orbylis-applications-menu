@@ -148,13 +148,13 @@ namespace Fixtures {
     }
 
     const string SCHEMAS = """<schemalist>
-  <schema id="io.elementary.settings-daemon.graphics" path="/io/elementary/settings-daemon/graphics/">
+  <schema id="org.orbylis.settings-daemon.graphics" path="/org/orbylis/settings-daemon/graphics/">
     <key name="app-gpu" type="a{s(ss)}"><default>{}</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wm.keybindings" path="/io/elementary/desktop/wm/keybindings/">
+  <schema id="org.orbylis.desktop.wm.keybindings" path="/org/orbylis/desktop/wm/keybindings/">
     <key name="panel-main-menu" type="as"><default>[]</default></key>
   </schema>
-  <schema id="io.elementary.desktop.wm.behavior" path="/io/elementary/desktop/wm/behavior/">
+  <schema id="org.orbylis.desktop.wm.behavior" path="/org/orbylis/desktop/wm/behavior/">
     <key name="overlay-action" type="s"><default>''</default></key>
   </schema>
 </schemalist>""";
@@ -204,8 +204,8 @@ namespace Fixtures {
         program ("record", "echo \"$1${FAKE_GPU:+ on $FAKE_GPU}\" >> " + log_path);
         program ("greet", "echo \"greet $*\" >> " + log_path);
         // Only there to be found on PATH: the launcher offers Dock and Software actions when they are installed
-        program ("com.oculusdesktop.dock", "exit 0");
-        program ("com.oculusdesktop.software", "exit 0");
+        program ("org.orbylis.dock", "exit 0");
+        program ("org.orbylis.software", "exit 0");
 
         app ("paint.desktop", "Paint", "Graphics;",
              "Comment=Make pictures\nKeywords=canvas;\nActions=new;\n[Desktop Action new]\nName=New Drawing\nExec=record new-drawing\n");
@@ -218,11 +218,11 @@ namespace Fixtures {
 
         handler ("browser", "Fake Browser", "x-scheme-handler/http;");
         handler ("store", "Fake Store", "x-scheme-handler/appstream;");
-        handler ("com.oculusdesktop.files", "Fake Files", "inode/directory;");
+        handler ("org.orbylis.files", "Fake Files", "inode/directory;");
         handler ("settings", "Fake Settings", "x-scheme-handler/settings;");
         put (root + "/config/mimeapps.list",
              "[Default Applications]\nx-scheme-handler/http=browser.desktop\n" +
-             "x-scheme-handler/appstream=store.desktop\ninode/directory=com.oculusdesktop.files.desktop\n" +
+             "x-scheme-handler/appstream=store.desktop\ninode/directory=org.orbylis.files.desktop\n" +
              "x-scheme-handler/settings=settings.desktop\n");
 
         // Services the buses say they could start, which is how the launcher learns the computer has them
@@ -294,8 +294,8 @@ namespace Fixtures {
 
     void reset_settings () {
         foreach (unowned var id in new string[] {
-            "io.elementary.desktop.wingpanel.applications-menu", "io.elementary.settings-daemon.graphics",
-            "io.elementary.desktop.wm.keybindings", "io.elementary.desktop.wm.behavior"
+            "org.orbylis.desktop.wingpanel.applications-menu", "org.orbylis.settings-daemon.graphics",
+            "org.orbylis.desktop.wm.keybindings", "org.orbylis.desktop.wm.behavior"
         }) {
             var settings = new Settings (id);
             foreach (unowned var key in settings.settings_schema.list_keys ()) {

@@ -3,7 +3,7 @@
  * SPDX-FileCopyrightText: 2023 elementary, Inc. (https://elementary.io)
  */
 
-[DBus (name = "com.oculusdesktop.dock.items", timeout = 120000)]
+[DBus (name = "org.orbylis.dock.items", timeout = 120000)]
 public interface DockDBus : Object {
     public abstract async void add_launcher (string app_id) throws DBusError, IOError;
     public abstract async void remove_launcher (string app_id) throws DBusError, IOError;
@@ -20,8 +20,8 @@ public class Slingshot.Backend.Dock : Object {
     // Counts the changes made here, so that an answer from before one is not believed
     private uint changes = 0;
 
-    private const string DBUS_NAME = "com.oculusdesktop.dock";
-    private const string DBUS_PATH = "/com/oculusdesktop/dock";
+    private const string DBUS_NAME = "org.orbylis.dock";
+    private const string DBUS_PATH = "/org/orbylis/dock";
     private const uint RECONNECT_TIMEOUT = 5000U;
 
     private static Once<Dock> instance;

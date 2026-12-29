@@ -74,7 +74,7 @@ namespace LauncherTest {
     }
 
     void test_arrangement () {
-        var settings = new Settings ("io.elementary.desktop.wingpanel.applications-menu");
+        var settings = new Settings ("org.orbylis.desktop.wingpanel.applications-menu");
         settings.set_string ("home-sort", "custom");
         var arrangement = new Slingshot.Home.Arrangement (loaded_system (), settings);
         assert_true (arrangement.editable);
@@ -109,7 +109,7 @@ namespace LauncherTest {
     }
 
     void test_home_view () {
-        var settings = new Settings ("io.elementary.desktop.wingpanel.applications-menu");
+        var settings = new Settings ("org.orbylis.desktop.wingpanel.applications-menu");
         settings.set_string ("home-sort", "custom");
         var arrangement = new Slingshot.Home.Arrangement (loaded_system (), settings);
         var view = new Slingshot.Home.HomeView (arrangement);
@@ -149,7 +149,7 @@ namespace LauncherTest {
     }
 
     void test_launcher () {
-        var settings = new Settings ("io.elementary.desktop.wingpanel.applications-menu");
+        var settings = new Settings ("org.orbylis.desktop.wingpanel.applications-menu");
         settings.set_string ("view-mode", "grid");
         var view = new Slingshot.SlingshotView ();
         var window = new Gtk.Window () { child = view, default_width = 800, default_height = 600 };
@@ -169,7 +169,7 @@ namespace LauncherTest {
     private bool is_up = false;
 
     void launcher_up (void* fixture) {
-        var settings = new Settings ("io.elementary.desktop.wingpanel.applications-menu");
+        var settings = new Settings ("org.orbylis.desktop.wingpanel.applications-menu");
         foreach (unowned var key in settings.settings_schema.list_keys ()) {
             settings.reset (key);
         }

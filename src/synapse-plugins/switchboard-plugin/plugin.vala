@@ -33,7 +33,7 @@ public struct PlugInfo {
 public class SwitchboardPlugin : GLib.Object {
     private GLib.DBusConnection connection;
     private SourceFunc callback;
-    const string DBUS_INTERFACE = "io.elementary.ApplicationsMenu.Switchboard";
+    const string DBUS_INTERFACE = "org.orbylis.ApplicationsMenu.Switchboard";
     const string DBUS_PATH = "/io/elementary/applicationsmenu";
 
     construct {

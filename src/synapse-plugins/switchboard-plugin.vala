@@ -26,7 +26,7 @@ public struct Synapse.PlugInfo {
     public string[] path;
 }
 
-[DBus (name = "io.elementary.ApplicationsMenu.Switchboard")]
+[DBus (name = "org.orbylis.ApplicationsMenu.Switchboard")]
 public class Synapse.SwitchboardExecutablePlugin : Object {
     private Synapse.PlugInfo[] plugs;
 

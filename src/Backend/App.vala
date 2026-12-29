@@ -267,7 +267,7 @@ public class Slingshot.Backend.App : Object {
             );
         }
 
-        if (Environment.find_program_in_path ("com.oculusdesktop.dock") != null) {
+        if (Environment.find_program_in_path ("org.orbylis.dock") != null) {
             var dock = Backend.Dock.get_default ();
 
             // What was last heard from the dock; its answer to asking again arrives with the menu up
@@ -292,7 +292,7 @@ public class Slingshot.Backend.App : Object {
             on_dock_changed ();
         }
 
-        if (Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
+        if (Environment.find_program_in_path ("org.orbylis.software") != null) {
             uninstall_action = new SimpleAction (UNINSTALL_ACTION, null);
             uninstall_action.activate.connect (action_uninstall);
 

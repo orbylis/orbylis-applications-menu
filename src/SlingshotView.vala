@@ -30,7 +30,7 @@ public class Slingshot.SlingshotView : Granite.Bin, UnityClient {
     private static GLib.Settings settings { get; private set; default = null; }
 
     static construct {
-        settings = new GLib.Settings ("io.elementary.desktop.wingpanel.applications-menu");
+        settings = new GLib.Settings ("org.orbylis.desktop.wingpanel.applications-menu");
     }
 
     construct {

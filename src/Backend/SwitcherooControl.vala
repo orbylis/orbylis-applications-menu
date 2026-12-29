@@ -50,13 +50,13 @@ public class Slingshot.Backend.SwitcherooControl : Object {
     }
 
     /**
-     * False when /usr/libexec/oculus-gpu-mode says an app can't usefully run on either GPU: NVIDIA draws everything,
+     * False when /usr/libexec/orbylis-gpu-mode says an app can't usefully run on either GPU: NVIDIA draws everything,
      * or no monitor is plugged into the integrated GPU. Without that file (no NVIDIA graphics) there is no limit.
      */
     private static bool gpu_choice_allowed () {
         try {
             string contents;
-            FileUtils.get_contents ("/run/oculus/gpu-mode.json", out contents);
+            FileUtils.get_contents ("/run/orbylis/gpu-mode.json", out contents);
             return !contents.contains ("\"gpu_choice\":false");
         } catch (FileError e) {
             return true;
@@ -90,7 +90,7 @@ public class Slingshot.Backend.SwitcherooControl : Object {
 
                 // Steam's and Lutris's startup scripts replace GPU variables left over from whoever started them, so
                 // they have to be told that these were chosen for them
-                context.setenv ("OCULUS_GPU_APP", app_id);
+                context.setenv ("ORBYLIS_GPU_APP", app_id);
 
                 return;
             }

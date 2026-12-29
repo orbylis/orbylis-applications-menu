@@ -20,7 +20,7 @@ public class Slingshot.Widgets.PageChecker : Gtk.Button {
 
     class construct {
         var provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/io/elementary/desktop/wingpanel/applications-menu/PageChecker.css");
+        provider.load_from_resource ("/org/orbylis/desktop/wingpanel/applications-menu/PageChecker.css");
 
         Gtk.StyleContext.add_provider_for_display (
             Gdk.Display.get_default (),

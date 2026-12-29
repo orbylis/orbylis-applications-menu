@@ -123,7 +123,7 @@ class Synapse.CalculatorPluginTest : Object {
         assert_throw ("cosh(2)", "3.762195691");
         assert_equal ("s(0.123)^2 + c(0.123)^2", "1"); //Equiv "sin^2(x) + cos^2(x) = 1"
         assert_equal ("sin(0.123)^2 + cos(0.123)^2", "1"); //function names converted
-        assert_equal ("tan(0.245) - sin(0.245) / cos(0.245)", "0"); // Oculus: tan is defined on top of bc
+        assert_equal ("tan(0.245) - sin(0.245) / cos(0.245)", "0"); // Orbylis: tan is defined on top of bc
         assert_throw ("asin(0.532) + acos(0.532)", "1.570796327");//function names not recognised by `bc`
         assert_equal ("atan(1)", "0.785398163");
         assert_equal ("tan(0)", "0");

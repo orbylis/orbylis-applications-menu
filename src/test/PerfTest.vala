@@ -2,7 +2,7 @@
 // Nothing the panel does may hold up its main loop, be done twice, or be kept once dropped.
 
 namespace PerfTest {
-    const string SCHEMA = "io.elementary.desktop.wingpanel.applications-menu";
+    const string SCHEMA = "org.orbylis.desktop.wingpanel.applications-menu";
     const uint DELAY_MS = 300;
 
     /* Holds back the replies to whatever is asked of an object, as a busy service would. It sleeps on GDBus's own
@@ -90,9 +90,9 @@ namespace PerfTest {
 
     // An activity log that takes its time to start
     void test_activity_log () {
-        var file = Fixtures.root + "/data/dbus-1/services/com.oculusdesktop.Activity1.service";
+        var file = Fixtures.root + "/data/dbus-1/services/org.orbylis.Activity1.service";
         Fixtures.program ("slow-activity", "sleep 1; exit 1");
-        Fixtures.put (file, "[D-BUS Service]\nName=com.oculusdesktop.Activity1\nExec=%s/bin/slow-activity\n"
+        Fixtures.put (file, "[D-BUS Service]\nName=org.orbylis.Activity1\nExec=%s/bin/slow-activity\n"
                       .printf (Fixtures.root));
         try {
             var bus = Bus.get_sync (BusType.SESSION);
@@ -442,7 +442,7 @@ namespace PerfTest {
         var button = new Gtk.Button ();
         var window = new Gtk.Window () { child = button };
         var app = paint ();
-        var delay = new Delay (BusType.SESSION, "/com/oculusdesktop/dock");
+        var delay = new Delay (BusType.SESSION, "/org/orbylis/dock");
         Fixtures.forget_calls ();
         var stall = new Test.Stall ();
         var menu = app.get_context_menu (button);

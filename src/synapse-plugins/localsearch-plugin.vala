@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * Oculus Desktop downstream (oculus/launcher-extras): not for elementary upstream.
+ * Orbylis Desktop downstream (orbylis/launcher-extras): not for elementary upstream.
  * Removal condition: elementary ships its own indexed file search in Slingshot.
  */
 

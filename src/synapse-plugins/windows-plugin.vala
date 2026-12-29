@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 namespace Synapse {
@@ -9,10 +9,10 @@ namespace Synapse {
         public HashTable<string, Variant> properties;
     }
 
-    [DBus (name = "com.oculusdesktop.gala.DesktopIntegration")]
+    [DBus (name = "org.orbylis.gala.DesktopIntegration")]
     public interface GalaDesktopIntegration : Object {
-        public const string UNIQUE_NAME = "com.oculusdesktop.gala.DesktopIntegration";
-        public const string OBJECT_PATH = "/com/oculusdesktop/gala/DesktopIntegration";
+        public const string UNIQUE_NAME = "org.orbylis.gala.DesktopIntegration";
+        public const string OBJECT_PATH = "/org/orbylis/gala/DesktopIntegration";
 
         public abstract async GalaWindow[] get_windows () throws GLib.Error;
         public abstract async int get_active_workspace () throws GLib.Error;

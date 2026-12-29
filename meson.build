@@ -28,7 +28,7 @@ add_project_arguments(
     language: 'c'
 )
 
-pluginsdir = libdir / 'com.oculusdesktop.wingpanel.applications-menu'
+pluginsdir = libdir / 'org.orbylis.wingpanel.applications-menu'
 add_project_arguments(
     '-DPLUGINSDIR="@0@"'.format(pluginsdir),
     language: 'c'
@@ -48,7 +48,7 @@ math_dep = meson.get_compiler('c').find_library('m')
 wingpanel_dep = dependency('wingpanel-9', version: '>=2.1.0')
 posix_dep = meson.get_compiler('vala').find_library('posix')
 gtk_layer_shell_dep = dependency('gtk4-layer-shell-0')
-tinysparql_dep = dependency('tinysparql-3.0') # Oculus: indexed file search via localsearch
+tinysparql_dep = dependency('tinysparql-3.0') # Orbylis: indexed file search via localsearch
 
 config_data = configuration_data()
 config_data.set_quoted('LOCALEDIR', prefix / get_option('localedir'))

@@ -36,7 +36,7 @@ test('Home Screen layout test', home_layout_test)
 
 # The whole launcher, driven over desktop files of its own. Built only for `meson test`
 test_schemas = custom_target('test-schemas',
-    input: meson.project_source_root() / 'data' / 'io.elementary.desktop.wingpanel.applications-menu.gschema.xml',
+    input: meson.project_source_root() / 'data' / 'org.orbylis.desktop.wingpanel.applications-menu.gschema.xml',
     output: 'gschemas.compiled',
     command: [find_program('glib-compile-schemas'), '--targetdir=@OUTDIR@', meson.project_source_root() / 'data'],
     build_by_default: false
@@ -72,7 +72,7 @@ test('Launcher with its services',
     ),
     depends: switchboard_helper,
     env: [
-        'LAUNCHER_SCHEMA=' + meson.project_source_root() / 'data' / 'io.elementary.desktop.wingpanel.applications-menu.gschema.xml',
+        'LAUNCHER_SCHEMA=' + meson.project_source_root() / 'data' / 'org.orbylis.desktop.wingpanel.applications-menu.gschema.xml',
         'SWITCHBOARD_HELPER=' + switchboard_helper.full_path(),
         'GSETTINGS_BACKEND=memory',
         'LANGUAGE=C'

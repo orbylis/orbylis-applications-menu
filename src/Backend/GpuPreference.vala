@@ -1,16 +1,16 @@
 /*
  * SPDX-License-Identifier: GPL-3.0+
- * SPDX-FileCopyrightText: 2025 Oculus Desktop
+ * SPDX-FileCopyrightText: 2025 Orbylis Desktop
  */
 
 /**
  * Which graphics card an app should run on. The user can choose it per app, separately for "plugged in" and
- * "on battery", in System Settings → Applications. The choice is stored in the io.elementary.settings-daemon.graphics
+ * "on battery", in System Settings → Applications. The choice is stored in the org.orbylis.settings-daemon.graphics
  * schema and is only applied by launchers that read it (the dock and this Applications menu); an app started any
  * other way uses its own default.
  */
 public class Slingshot.Backend.GpuPreference : Object {
-    private const string SCHEMA_ID = "io.elementary.settings-daemon.graphics";
+    private const string SCHEMA_ID = "org.orbylis.settings-daemon.graphics";
 
     private static GpuPreference? instance = null;
     public static unowned GpuPreference get_default () {

@@ -80,7 +80,7 @@ namespace Fakes {
         public bool get_active () throws Error { return false; }
     }
 
-    [DBus (name = "com.oculusdesktop.gala.DesktopIntegration")]
+    [DBus (name = "org.orbylis.gala.DesktopIntegration")]
     public class Gala : Object {
         public Synapse.GalaWindow[] get_windows () throws Error {
             return {
@@ -102,7 +102,7 @@ namespace Fakes {
         }
     }
 
-    [DBus (name = "com.oculusdesktop.dock.items")]
+    [DBus (name = "org.orbylis.dock.items")]
     public class Dock : Object {
         private string[] launchers = {};
 
@@ -125,7 +125,7 @@ namespace Fakes {
         public string[] list_launchers () throws Error { return launchers; }
     }
 
-    [DBus (name = "com.oculusdesktop.software")]
+    [DBus (name = "org.orbylis.software")]
     public class Software : Object {
         public void install (string component_id) throws Error {}
         public void update (string component_id) throws Error {}
@@ -190,12 +190,12 @@ namespace Fakes {
 
                 session.register_object ("/org/freedesktop/ScreenSaver", new ScreenSaver ());
                 own (session, "org.freedesktop.ScreenSaver");
-                session.register_object ("/com/oculusdesktop/gala/DesktopIntegration", new Gala ());
-                own (session, "com.oculusdesktop.gala.DesktopIntegration");
-                session.register_object ("/com/oculusdesktop/dock", new Dock ());
-                own (session, "com.oculusdesktop.dock");
-                session.register_object ("/com/oculusdesktop/software", new Software ());
-                own (session, "com.oculusdesktop.software");
+                session.register_object ("/org/orbylis/gala/DesktopIntegration", new Gala ());
+                own (session, "org.orbylis.gala.DesktopIntegration");
+                session.register_object ("/org/orbylis/dock", new Dock ());
+                own (session, "org.orbylis.dock");
+                session.register_object ("/org/orbylis/software", new Software ());
+                own (session, "org.orbylis.software");
                 serve_index (session);
             } catch (Error e) {
                 error (e.message);

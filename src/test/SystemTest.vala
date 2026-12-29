@@ -67,7 +67,7 @@ namespace SystemTest {
 
     void test_graphics_card () {
         var preference = Slingshot.Backend.GpuPreference.get_default ();
-        var settings = new Settings ("io.elementary.settings-daemon.graphics");
+        var settings = new Settings ("org.orbylis.settings-daemon.graphics");
         assert_cmpstr (preference.get_choice ("paint"), CompareOperator.EQ, "default");
         assert_true (preference.use_default_gpu ("paint", false));
         assert_false (preference.use_default_gpu ("paint", true));
@@ -127,7 +127,7 @@ namespace SystemTest {
         window.present ();
 
         var menu = app.get_context_menu (button);
-        var dual = !FileUtils.test ("/run/oculus/gpu-mode.json", FileTest.EXISTS);
+        var dual = !FileUtils.test ("/run/orbylis/gpu-mode.json", FileTest.EXISTS);
         var expected = "New Drawing|%sKeep in _Dock|Uninstall|View in Software|"
             .printf (dual ? "Open with NVIDIA Graphics|" : "");
         assert_cmpstr (labels (menu.menu_model), CompareOperator.EQ, expected);
